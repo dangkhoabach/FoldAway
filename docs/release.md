@@ -64,9 +64,10 @@ Prompts for the version (Enter keeps the current one), writes it into both
 `FoldAwayApp/Info.plist`, then runs:
 `swift test` (Core) → app tests → Release build with the local certificate
 (universal arm64 + x86_64, temporary DerivedData) → verify signature,
-Hardened Runtime, entitlements, architectures → DMG → Sparkle-sign under the
-`dkb-clamshell` account. Output lands in `release-output/<version>/`
-(gitignored): the `.dmg`, its `.sig` (raw EdDSA signature, ready to paste)
+Hardened Runtime, entitlements, architectures → one copy per chip (`ditto --arch`)
+→ a DMG and Sparkle signature for each, under the `dkb-clamshell` account.
+Output lands in `release-output/<version>/` (gitignored): a `.dmg` and its
+`.sig` per chip (`-AppleSilicon`, `-Intel`) (raw EdDSA signature, ready to paste)
 and the `.app` for `scripts/install-local.sh`.
 
 The version must be `MAJOR.MINOR.PATCH` and not lower than the current one
@@ -114,13 +115,13 @@ Set on the project/target in `FoldAway.xcodeproj` (open it in Xcode to change):
 ## Uploading a release
 
 Go to **admin.dangkhoabach.vn → Apps** and use "Publish new app" for the
-first release (slug `dkb-clamshell`) or "Republish" afterwards, tick macOS
-and upload:
+first release (slug `dkb-clamshell`) or "Republish" afterwards, tick macOS (Apple Silicon) and macOS (Intel),
+then upload:
 
-| Form field | File |
-|---|---|
-| Installer file | `FoldAway-<version>.dmg` |
-| Sparkle signature (.sig) | `FoldAway-<version>.dmg.sig` (paste its contents) |
+| Platform | Installer file | Sparkle signature (.sig) |
+|---|---|---|
+| macOS (Apple Silicon) | `FoldAway-<version>-AppleSilicon.dmg` | `FoldAway-<version>-AppleSilicon.dmg.sig` |
+| macOS (Intel) | `FoldAway-<version>-Intel.dmg` | `FoldAway-<version>-Intel.dmg.sig` |
 
 Leave the Tauri-format "Updater bundle"/"Signature" fields empty. The admin
 panel writes `updates.dangkhoabach.vn/dkb-clamshell/appcast.xml`, which
@@ -141,9 +142,9 @@ git push origin v<version>
 
 On github.com/dangkhoabach/FoldAway/releases/new pick that tag, title it
 `FoldAway <version>` and write the English release notes, then an Install paragraph
-(**Open Anyway** on first launch and **Check for Updates…** for an installed copy) and the
-DMG's SHA-256. Attach the same `FoldAway-<version>.dmg` that went to the admin panel, not a
-rebuild, and check that the SHA-256 GitHub shows for the asset matches. Older versions get
+(**Open Anyway** on first launch and **Check for Updates…** for an installed copy) and each
+DMG's SHA-256. Attach the same two DMGs (`FoldAway-<version>-AppleSilicon.dmg`, `FoldAway-<version>-Intel.dmg`) that went to the admin panel, not a
+rebuild, and check that the SHA-256 GitHub shows for each asset matches. Older versions get
 no GitHub release. Sparkle keeps reading the appcast on `updates.dangkhoabach.vn`; the
 GitHub release is for people who find the app through the repository.
 
