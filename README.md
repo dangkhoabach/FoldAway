@@ -1,5 +1,7 @@
 # FoldAway
 
+![A MacBook lid lowered twice, from the front and from the side: the picture stays put while the panel folds under it and fades to black](docs/screenshots/fold-and-stay.webp)
+
 A menu bar app that gives a MacBook's built-in display an iPhone Duo-style fold: as you lower
 the lid, the picture stays anchored in space while the panel folds under it, blurs from the
 hinge outward and fades to black. Every frame follows the lid angle sensor, not a timer. Stop
