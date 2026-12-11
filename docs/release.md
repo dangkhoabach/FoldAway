@@ -4,7 +4,7 @@ Everything runs locally on this Mac — no CI secrets, no GitHub Releases.
 Same manual-publish model as SignalBar / MediaCatch / KeyCellar:
 build and sign here, upload by hand to admin.dangkhoabach.vn, and Sparkle
 inside the installed app picks the new version up from
-`updates.dangkhoabach.vn/dkb-clamshell/appcast.xml`.
+`updates.dangkhoabach.vn/foldaway/appcast.xml`.
 
 No Apple Developer Program membership, so no Developer ID signing and no
 notarization. Builds are signed with the self-signed **"FoldAway Local
@@ -115,7 +115,7 @@ Set on the project/target in `FoldAway.xcodeproj` (open it in Xcode to change):
 ## Uploading a release
 
 Go to **admin.dangkhoabach.vn → Apps** and use "Publish new app" for the
-first release (slug `dkb-clamshell`) or "Republish" afterwards, tick macOS (Apple Silicon) and macOS (Intel),
+first release (slug `foldaway`) or "Republish" afterwards, tick macOS (Apple Silicon) and macOS (Intel),
 then upload:
 
 | Platform | Installer file | Sparkle signature (.sig) |
@@ -124,7 +124,7 @@ then upload:
 | macOS (Intel) | `FoldAway-<version>-Intel.dmg` | `FoldAway-<version>-Intel.dmg.sig` |
 
 Leave the Tauri-format "Updater bundle"/"Signature" fields empty. The admin
-panel writes `updates.dangkhoabach.vn/dkb-clamshell/appcast.xml`, which
+panel writes `updates.dangkhoabach.vn/foldaway/appcast.xml`, which
 `SUFeedURL` in `Info.plist` points at. Compare the SHA-256 the script
 printed with the uploaded file — the DMG and the signature are two separate
 fields and a mismatch makes every client reject the update with an error

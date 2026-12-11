@@ -186,7 +186,7 @@ done
 # gives something to compare against after uploading.
 cp -R "$APP_PATH" "$OUT_DIR/"
 echo ""
-echo "==> Done. Upload these at https://admin.dangkhoabach.vn (app: dkb-clamshell), each pair under its platform:"
+echo "==> Done. Upload these at https://admin.dangkhoabach.vn (app: foldaway), each pair under its platform:"
 for CHIP in AppleSilicon Intel; do
   DMG_PATH="$OUT_DIR/FoldAway-$VERSION-$CHIP.dmg"
   echo "    macOS (${CHIP/AppleSilicon/Apple Silicon}):"
