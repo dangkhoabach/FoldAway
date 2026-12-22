@@ -11,8 +11,10 @@ enum WindowPresenter {
     /// (`OpenSettingsKeeper`) for the panel and the right-click menu.
     static var openSettings: OpenSettingsAction?
 
-    static func showSettings() {
+    /// On `page`, or the one it was last on.
+    static func showSettings(_ page: SettingsPage? = nil) {
         StatusBarController.shared.closePanel()
+        if let page { UserDefaults.standard.set(page.rawValue, forKey: SettingsPage.key) }
         openSettings?()
         bringSettingsFront()
     }

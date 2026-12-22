@@ -1,15 +1,10 @@
 import AppKit
 import CoreImage
-import CoreImage.CIFilterBuiltins
 import FoldAwayCore
 import Metal
 import QuartzCore
 
-/// The Duo look: the captured picture is re-projected with
-/// `FoldProjection` so it seems to stay where the screen was while the lid
-/// folds under it; the further a panel pixel is from the hinge — the wider
-/// the gap between the glass and the picture — the more it is blurred and
-/// darkened; the last stretch of the close fades everything to black.
+/// Draws the captured screen as `FoldPicture.full`.
 /// Until the first frame arrives (a few tens of ms with the stream prepared
 /// ahead of time) only the shade is drawn, so the effect starts on time and
 /// the hand-over adds the stretch and blur without a brightness jump.
@@ -132,57 +127,7 @@ final class FullEffectRenderer: EffectRendering {
         #endif
         let bounds = CGRect(origin: .zero, size: size)
         let p = params
-
-        // Core Image's origin is bottom-left, which is the hinge edge. The
-        // pipeline below always folds the top edge away; `bottomUp` is the
-        // same pipeline on a vertically flipped picture, flipped back at the end.
-        let flip = CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0, ty: h)
-        var picture = CIImage(cvPixelBuffer: frame)
-        if p.direction == .bottomUp { picture = picture.transformed(by: flip) }
-
-        // 1. Re-project: the picture stays put, the panel folds under it.
-        let projection = FoldProjection(width: w, height: h, delta: p.delta)
-        let perspective = CIFilter.perspectiveTransform()
-        perspective.inputImage = picture
-        perspective.bottomLeft = CGPoint(x: projection.bottomLeft.x, y: projection.bottomLeft.y)
-        perspective.bottomRight = CGPoint(x: projection.bottomRight.x, y: projection.bottomRight.y)
-        perspective.topLeft = CGPoint(x: projection.topLeft.x, y: projection.topLeft.y)
-        perspective.topRight = CGPoint(x: projection.topRight.x, y: projection.topRight.y)
-        picture = (perspective.outputImage ?? picture).cropped(to: bounds)
-
-        // 2. Frost: blur grows from nothing at the hinge to `farBlurRadius` at the top.
-        if p.farBlurRadius > 0.5 {
-            let ramp = CIFilter.linearGradient()
-            ramp.point0 = CGPoint(x: 0, y: 0)
-            ramp.point1 = CGPoint(x: 0, y: h)
-            ramp.color0 = .black
-            ramp.color1 = .white
-            let blur = CIFilter.maskedVariableBlur()
-            blur.inputImage = picture.clampedToExtent()
-            blur.mask = ramp.outputImage?.cropped(to: bounds)
-            blur.radius = Float(p.farBlurRadius)
-            picture = (blur.outputImage ?? picture).cropped(to: bounds)
-        }
-
-        // 3. Shade: light falls off with the gap, hinge → far edge.
-        let shade = CIFilter.linearGradient()
-        shade.point0 = CGPoint(x: 0, y: 0)
-        shade.point1 = CGPoint(x: 0, y: h)
-        shade.color0 = CIColor(red: 0, green: 0, blue: 0, alpha: p.hingeDarkness)
-        shade.color1 = CIColor(red: 0, green: 0, blue: 0, alpha: p.farDarkness)
-        if let shadeImage = shade.outputImage?.cropped(to: bounds) {
-            picture = shadeImage.composited(over: picture)
-        }
-
-        // 4. Whatever the narrowed picture no longer covers is black, and the
-        //    whole thing fades to black at the end of the close.
-        let backdropAlpha = max(p.fade, min(1, p.delta / 10))
-        var image = picture.composited(over: CIImage(color: CIColor(red: 0, green: 0, blue: 0, alpha: backdropAlpha)).cropped(to: bounds))
-        if p.fade > 0 {
-            image = CIImage(color: CIColor(red: 0, green: 0, blue: 0, alpha: p.fade)).cropped(to: bounds).composited(over: image)
-        }
-        if p.direction == .bottomUp { image = image.transformed(by: flip) }
-
+        let image = FoldPicture.full(CIImage(cvPixelBuffer: frame), size: size, params: p)
         context.render(image, to: drawable.texture, commandBuffer: commands, bounds: bounds, colorSpace: CGColorSpaceCreateDeviceRGB())
         commands.present(drawable)
         commands.commit()

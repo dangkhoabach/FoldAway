@@ -1,8 +1,8 @@
 import AppKit
 import SwiftUI
 
-/// Settings › Shortcuts row: shows the shortcut, and while recording takes
-/// the next key press (with ⌘/⌥/⌃) as the new one (ported from KeyCellar).
+/// A row of the Shortcuts page: shows the shortcut as keys, and while
+/// recording takes the next key press (with ⌘/⌥/⌃) as the new one.
 struct HotKeyRecorderView: View {
     let title: LocalizedStringKey
     let action: HotKeyAction
@@ -11,21 +11,24 @@ struct HotKeyRecorderView: View {
     @State private var monitor: Any?
 
     var body: some View {
-        LabeledContent(title) {
-            VStack(alignment: .trailing, spacing: 4) {
-                HStack {
-                    Button(recording ? "Press keys…" : "\(manager.hotKey(for: action).displayString)") {
-                        recording ? stop() : start()
-                    }
-                    .frame(minWidth: 110)
-                    if recording {
-                        Button("Cancel") { stop() }
-                    }
+        VStack(alignment: .leading, spacing: 0) {
+            SettingRow(title: title) {
+                if recording {
+                    Text("Press keys…").foregroundStyle(Theme.accentText)
+                    Button("Cancel") { stop() }.plainGlassButton()
+                } else {
+                    Button { start() } label: { KeyCaps(hotKey: manager.hotKey(for: action)) }
+                        .buttonStyle(.plain)
+                        .help("Click to change")
+                        .accessibilityLabel(title)
+                        .accessibilityValue(manager.hotKey(for: action).displayString)
+                        .accessibilityHint("Click to change")
                 }
-                if manager.failed.contains(action) {
-                    Label("Another app already uses this shortcut, so it does nothing here. Choose a different one.", systemImage: "exclamationmark.triangle")
-                        .font(.callout).foregroundStyle(.orange)
-                }
+            }
+            if manager.failed.contains(action) {
+                Label("Another app already uses this shortcut, so it does nothing here. Choose a different one.", systemImage: "exclamationmark.triangle.fill")
+                    .font(.system(size: 12)).foregroundStyle(Theme.warning)
+                    .padding(.bottom, 12)
             }
         }
         .onDisappear { stop() }
@@ -53,5 +56,31 @@ struct HotKeyRecorderView: View {
         recording = false
         if let monitor { NSEvent.removeMonitor(monitor) }
         monitor = nil
+    }
+}
+
+/// A shortcut drawn as the keys to press: one cap for each modifier, one for
+/// the key itself, whose name can be longer than a character (F5).
+private struct KeyCaps: View {
+    let hotKey: HotKey
+
+    private var caps: [String] {
+        let modifiers = hotKey.displayString.prefix { "⌃⌥⇧⌘".contains($0) }
+        return modifiers.map(String.init) + [String(hotKey.displayString.dropFirst(modifiers.count))]
+    }
+
+    var body: some View {
+        HStack(spacing: 5) {
+            ForEach(caps, id: \.self) { cap in
+                Text(verbatim: cap)
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Theme.text)
+                    .padding(.horizontal, 6)
+                    .frame(minWidth: 28, minHeight: 28)
+                    .background(Theme.window, in: .rect(cornerRadius: 7, style: .continuous))
+                    .overlay { RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(Theme.line) }
+            }
+        }
+        .contentShape(.rect)
     }
 }

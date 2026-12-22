@@ -36,7 +36,7 @@ Settings › Privacy & Security › **Open Anyway**.
 
 `Info.plist` deliberately does not set `SUEnableAutomaticChecks` (same as
 the other apps): Sparkle shows its own "check automatically?" prompt on the
-second launch and stores the answer, which Settings › Updates reads and
+second launch and stores the answer, which Settings › General reads and
 writes. `AppDelegate` touches `AppUpdater.shared` at launch so the daily
 scheduled check actually starts — the controller is lazy.
 

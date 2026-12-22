@@ -37,8 +37,7 @@ final class LiteEffectRenderer: EffectRendering {
     func update(_ params: EffectParameters) {
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        let fold = params.farBlurRadius / (EffectParameters.maxBlur * max(0.01, 1))   // 0…1 over the fold
-        blur.alphaValue = min(1, fold * 1.5)
+        blur.alphaValue = FoldPicture.liteBlurOpacity(params)
         // Far edge → hinge: top of the screen down, or mirrored.
         let far: CGFloat = params.direction == .topDown ? 1 : 0
         gradient.startPoint = CGPoint(x: 0.5, y: far)

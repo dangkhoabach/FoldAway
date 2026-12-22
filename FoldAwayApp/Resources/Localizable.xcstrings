@@ -1,16 +1,6 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "Reveal the screen after opening the lid": {
-      "localizations": {
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hiện dần màn hình sau khi mở nắp"
-          }
-        }
-      }
-    },
     "%@": {
       "shouldTranslate": false
     },
@@ -18,12 +8,6 @@
       "shouldTranslate": false
     },
     "%lld°": {
-      "shouldTranslate": false
-    },
-    "0°": {
-      "shouldTranslate": false
-    },
-    "180°": {
       "shouldTranslate": false
     },
     "Allow…": {
@@ -212,16 +196,6 @@
         }
       }
     },
-    "Finish closing at": {
-      "localizations": {
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hoàn tất khi gập đến"
-          }
-        }
-      }
-    },
     "Fold effect": {
       "localizations": {
         "vi": {
@@ -303,7 +277,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Đang tắt"
+            "value": "Tắt"
           }
         }
       }
@@ -318,16 +292,6 @@
         }
       }
     },
-    "Preview": {
-      "localizations": {
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Xem thử"
-          }
-        }
-      }
-    },
     "Quit": {
       "localizations": {
         "vi": {
@@ -338,42 +302,12 @@
         }
       }
     },
-    "Ready": {
-      "localizations": {
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sẵn sàng"
-          }
-        }
-      }
-    },
-    "Renderer": {
-      "localizations": {
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bộ dựng hình"
-          }
-        }
-      }
-    },
     "Reset to Defaults": {
       "localizations": {
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Về mặc định"
-          }
-        }
-      }
-    },
-    "Screen Recording is allowed: Full folds the actual screen content.": {
-      "localizations": {
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đã cho phép Ghi màn hình: chế độ Full gập chính nội dung đang hiển thị."
           }
         }
       }
@@ -438,16 +372,6 @@
         }
       }
     },
-    "The effect starts from wherever the lid was resting and is complete at this angle.": {
-      "localizations": {
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hiệu ứng bắt đầu từ góc nắp đang mở và hoàn tất ở góc này."
-          }
-        }
-      }
-    },
     "Theme": {
       "localizations": {
         "vi": {
@@ -497,16 +421,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đang chờ bạn cho phép trong System Settings › General › Login Items. Trước đó FoldAway sẽ không khởi động cùng máy."
-          }
-        }
-      }
-    },
-    "Without Screen Recording only Lite (system blur) is available.": {
-      "localizations": {
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chưa cho phép Ghi màn hình nên chỉ dùng được Lite (làm mờ của hệ thống)."
           }
         }
       }
@@ -567,6 +481,342 @@
           "stringUnit": {
             "state": "translated",
             "value": "Thoát FoldAway"
+          }
+        }
+      }
+    },
+    "Page": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trang"
+          }
+        }
+      }
+    },
+    "Startup": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khởi động"
+          }
+        }
+      }
+    },
+    "Troubleshooting": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gỡ lỗi"
+          }
+        }
+      }
+    },
+    "Click to change": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bấm để đổi"
+          }
+        }
+      }
+    },
+    "Fully dark at": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tối hẳn ở"
+          }
+        }
+      }
+    },
+    "Starts from where the lid rests": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bắt đầu từ góc nắp đang mở"
+          }
+        }
+      }
+    },
+    "Show the screen again": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiện lại màn hình"
+          }
+        }
+      }
+    },
+    "When the lid opens": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khi mở nắp"
+          }
+        }
+      }
+    },
+    "Drawing": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cách vẽ"
+          }
+        }
+      }
+    },
+    "Full folds your real screen": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full gập màn hình thật"
+          }
+        }
+      }
+    },
+    "Full needs Screen Recording": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full cần Ghi màn hình"
+          }
+        }
+      }
+    },
+    "Screen in the clear": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Màn hình rõ"
+          }
+        }
+      }
+    },
+    "Folding": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang gập"
+          }
+        }
+      }
+    },
+    "Folded away": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã gập hẳn"
+          }
+        }
+      }
+    },
+    "Play the effect": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xem hiệu ứng"
+          }
+        }
+      }
+    },
+    "Stop": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dừng"
+          }
+        }
+      }
+    },
+    "Side view of the Mac": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máy Mac nhìn ngang"
+          }
+        }
+      }
+    },
+    "%lld° starts": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld° bắt đầu"
+          }
+        }
+      }
+    },
+    "%lld° fully dark": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld° tối hẳn"
+          }
+        }
+      }
+    },
+    "On": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bật"
+          }
+        }
+      }
+    },
+    "Show FoldAway": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở FoldAway"
+          }
+        }
+      }
+    },
+    "The effect is off": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiệu ứng đang tắt"
+          }
+        }
+      }
+    },
+    "The screen stays as it is": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Màn hình giữ nguyên"
+          }
+        }
+      }
+    },
+    "Lid is open": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nắp đang mở"
+          }
+        }
+      }
+    },
+    "Folds when you close it": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gập khi bạn đóng nắp"
+          }
+        }
+      }
+    },
+    "Lid is closed": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nắp đang đóng"
+          }
+        }
+      }
+    },
+    "Nothing to fold until it opens": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở nắp ra mới có gì để gập"
+          }
+        }
+      }
+    },
+    "macOS does not expose a lid angle sensor on this Mac.": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS không cho đọc cảm biến góc nắp trên máy Mac này."
+          }
+        }
+      }
+    },
+    "Desktop Macs have no lid.": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máy Mac để bàn không có nắp."
+          }
+        }
+      }
+    },
+    "The 13-inch MacBook Pro has no lid angle sensor.": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacBook Pro 13 inch không có cảm biến góc nắp."
+          }
+        }
+      }
+    },
+    "This MacBook Pro predates the lid angle sensor (introduced with the 16-inch, 2019).": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacBook Pro này ra trước khi có cảm biến góc nắp (từ bản 16 inch, 2019)."
+          }
+        }
+      }
+    },
+    "Only MacBook Air models from M2 (2022) onward have a lid angle sensor.": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉ MacBook Air từ M2 (2022) trở đi mới có cảm biến góc nắp."
+          }
+        }
+      }
+    },
+    "The 12-inch MacBook has no lid angle sensor.": {
+      "extractionState": "manual",
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacBook 12 inch không có cảm biến góc nắp."
           }
         }
       }

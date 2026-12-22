@@ -15,6 +15,9 @@ final class LidMonitor {
         case sensorError(String)
     }
 
+    /// Why there is no angle on a model that should have the sensor.
+    static let noSensorReason = "macOS does not expose a lid angle sensor on this Mac."
+
     private let preferences: AppPreferences
     private(set) var status: Status = .notStarted
     private(set) var machine: FoldStateMachine
@@ -40,6 +43,10 @@ final class LidMonitor {
     /// The last angle the sensor (or the Preview slider) produced, for the
     /// menu bar panel.
     private(set) var lastAngle: Double?
+    /// Where the lid rests, for the panel: a copy of the state machine's,
+    /// written only when it changes, because `machine` itself changes with
+    /// every frame of the effect and would redraw whoever reads it.
+    private(set) var restAngle: Double?
     private var overlay: OverlayWindow?
     private var renderer: EffectRendering?
     private(set) var rendererIsFull = false
@@ -64,12 +71,15 @@ final class LidMonitor {
     func start() {
         guard status == .notStarted else { return }
         do {
+            #if DEBUG
+            if CommandLine.arguments.contains("--no-sensor") { throw LidSensorError.notFound }
+            #endif
             reader = try HIDLidAngleReader()
         } catch LidSensorError.notFound {
             let why: String
             switch LidHardware.support() {
             case .unsupported(let reason): why = reason
-            case .supported, .unknown: why = "macOS does not expose a lid angle sensor on this Mac."
+            case .supported, .unknown: why = Self.noSensorReason
             }
             status = .unsupported(why)
             return
@@ -159,6 +169,7 @@ final class LidMonitor {
         machine.endAngle = Double(preferences.endAngle)
         let before = machine.phase
         machine.update(angle: angle, velocity: tracker.velocity, isMoving: tracker.isMoving, time: time)
+        if machine.restAngle != restAngle { restAngle = machine.restAngle }
         if machine.phase != before { transition(from: before, to: machine.phase, settled: true) }
         if machine.phase == .active {
             let params = EffectParameters(progress: machine.progress(angle: angle),

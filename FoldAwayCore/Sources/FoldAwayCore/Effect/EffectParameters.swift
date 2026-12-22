@@ -48,6 +48,16 @@ public struct EffectParameters: Equatable, Sendable {
         // Black well before the lid is shut, but only in the last stretch.
         fade = max(0, (p - 0.65) / 0.25).clamped01() * maxDarkness
     }
+
+    /// What a lid at `angle` shows on its way down from `restAngle`, without
+    /// a running `FoldStateMachine`: the picture of the effect in Settings.
+    public init(angle: Double, restAngle: Double, endAngle: Double, intensity: Double = 1, maxDarkness: Double = 1,
+                direction: FoldDirection = .topDown) {
+        let start = FoldStateMachine.startAngle(restAngle: restAngle, endAngle: endAngle)
+        self.init(progress: FoldProgress.progress(angle: angle, start: start, end: endAngle),
+                  delta: angle < start ? restAngle - angle : 0,
+                  intensity: intensity, maxDarkness: maxDarkness, direction: direction)
+    }
 }
 
 private extension Double {

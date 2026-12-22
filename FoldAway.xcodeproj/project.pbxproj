@@ -37,6 +37,13 @@
 		C8DA69FDDB7AAD15A8923854 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0CF70CF6A9BBF75E03A13DE4 /* Assets.xcassets */; };
 		C95B4FB5EE513CF20C6FDD84 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBAE3F8218D6B1B120DFD628 /* SettingsView.swift */; };
 		CC6F415FA531F15DAF2FE081 /* WindowPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A895D4B86326AE233145FAF /* WindowPresenter.swift */; };
+		A55376DB9A850FBEC27D5DCD /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 881453AC5C0212F4F3132131 /* Theme.swift */; };
+		0F0D2D27D6F7F5BCB0D3D6C6 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEE0D664FE8F96F412EB8903 /* Components.swift */; };
+		23704386C10D53B6A29BCA12 /* EffectPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8FE0E3CDDE4A9775958FA18 /* EffectPage.swift */; };
+		81594CFFA5479506198BA383 /* MacSideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCEA017EC14F8828180B3168 /* MacSideView.swift */; };
+		B97754E1F4D811278F6E6CC5 /* FoldPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63DD06B190D190012010EA8B /* FoldPreviewView.swift */; };
+		0D8F486D333E0BE53133AEE9 /* FoldPicture.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB3411341C5C4F53D30C94AF /* FoldPicture.swift */; };
+		7D3604874C1193BB5A280C71 /* FoldPictureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9895F5272BDB7AA496C54F0C /* FoldPictureTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -84,6 +91,13 @@
 		FB7261C25441AA79941A507C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		55BD77B6A320BBAD2CDCD163 /* AboutWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutWindow.swift; sourceTree = "<group>"; };
 		FBAE3F8218D6B1B120DFD628 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		881453AC5C0212F4F3132131 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		CEE0D664FE8F96F412EB8903 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		F8FE0E3CDDE4A9775958FA18 /* EffectPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectPage.swift; sourceTree = "<group>"; };
+		DCEA017EC14F8828180B3168 /* MacSideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacSideView.swift; sourceTree = "<group>"; };
+		63DD06B190D190012010EA8B /* FoldPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoldPreviewView.swift; sourceTree = "<group>"; };
+		DB3411341C5C4F53D30C94AF /* FoldPicture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoldPicture.swift; sourceTree = "<group>"; };
+		9895F5272BDB7AA496C54F0C /* FoldPictureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoldPictureTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -116,6 +130,7 @@
 				557BC1C330A073D66B24CB98 /* BuiltinScreen.swift */,
 				B8DE955FEB2CE999C88D4C4C /* DebugHUDWindow.swift */,
 				8C980F367BA15F0323DCB81A /* EffectRendering.swift */,
+				DB3411341C5C4F53D30C94AF /* FoldPicture.swift */,
 				EF789C251A69267D579DE533 /* FullEffectRenderer.swift */,
 				233A4BFBDC5F03C155433FC5 /* LiteEffectRenderer.swift */,
 				00C5771BA5E0550AC6405158 /* OverlayWindow.swift */,
@@ -188,6 +203,7 @@
 			children = (
 				0568E0169D2AB8C1AA718D29 /* AppPreferencesTests.swift */,
 				401D6D902514914BD8731809 /* HotKeyTests.swift */,
+				9895F5272BDB7AA496C54F0C /* FoldPictureTests.swift */,
 				909E2856B326496AB1712DDB /* AboutWindowTests.swift */,
 			);
 			path = FoldAwayAppTests;
@@ -211,11 +227,16 @@
 			isa = PBXGroup;
 			children = (
 				A6EBC8EF137712E62CD9614F /* AppLocale.swift */,
+				F8FE0E3CDDE4A9775958FA18 /* EffectPage.swift */,
+				CEE0D664FE8F96F412EB8903 /* Components.swift */,
 				D85CCFF568A45661C20EBAC1 /* HotKeyRecorderView.swift */,
+				63DD06B190D190012010EA8B /* FoldPreviewView.swift */,
+				DCEA017EC14F8828180B3168 /* MacSideView.swift */,
 				B9EC8BDD9AFCFBF4B1EDE138 /* MenuBarPanelView.swift */,
 				D1AAEB7E78272666F887469A /* StatusBarController.swift */,
 				FBAE3F8218D6B1B120DFD628 /* SettingsView.swift */,
 				29B9CD96CEFCD497D3148460 /* ThemePreference.swift */,
+				881453AC5C0212F4F3132131 /* Theme.swift */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -325,6 +346,7 @@
 			files = (
 				0A1B1535DCD9EC1FA904AD95 /* AppPreferencesTests.swift in Sources */,
 				C1EEF9E8973AB5649C39521D /* HotKeyTests.swift in Sources */,
+				7D3604874C1193BB5A280C71 /* FoldPictureTests.swift in Sources */,
 				62DAD342608C108557704657 /* AboutWindowTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -336,6 +358,8 @@
 				07BFCDFEB84AB1FF001A6783 /* AppDelegate.swift in Sources */,
 				5C01926DA3E968977552C738 /* AboutWindow.swift in Sources */,
 				403DB0AA8FC63098625AEE10 /* AppLocale.swift in Sources */,
+				23704386C10D53B6A29BCA12 /* EffectPage.swift in Sources */,
+				0F0D2D27D6F7F5BCB0D3D6C6 /* Components.swift in Sources */,
 				7DCD8E7A98903E6DB8CA8AC0 /* AppPreferences.swift in Sources */,
 				8E5CE2B7DEB2D1655EB6E433 /* AppServices.swift in Sources */,
 				9B1FED1E0282505CDD6CB906 /* AppUpdater.swift in Sources */,
@@ -343,9 +367,12 @@
 				9801AE5B2416AE5C195A902C /* FoldAwayApp.swift in Sources */,
 				B85503DA96E55014840C7090 /* DebugHUDWindow.swift in Sources */,
 				9091F081AC73774367AE0B4D /* EffectRendering.swift in Sources */,
+				0D8F486D333E0BE53133AEE9 /* FoldPicture.swift in Sources */,
 				948849659C0C7EA920A92DB7 /* FullEffectRenderer.swift in Sources */,
 				0D021B3C9CD61F1F34A9CED6 /* HotKeyManager.swift in Sources */,
 				B9F10DCD75D2E67BA43CEB0D /* HotKeyRecorderView.swift in Sources */,
+				B97754E1F4D811278F6E6CC5 /* FoldPreviewView.swift in Sources */,
+				81594CFFA5479506198BA383 /* MacSideView.swift in Sources */,
 				944E71A5B762F1B8A833D564 /* LidMonitor.swift in Sources */,
 				4C01B6BABF4DCE0899D370A5 /* LiteEffectRenderer.swift in Sources */,
 				39970623A65E85FE6E342DF7 /* LoginItemManager.swift in Sources */,
@@ -355,6 +382,7 @@
 				1DD9AA4619DA961916641239 /* ScreenCaptureSource.swift in Sources */,
 				C95B4FB5EE513CF20C6FDD84 /* SettingsView.swift in Sources */,
 				19708ECBA3A261977F4B7643 /* ThemePreference.swift in Sources */,
+				A55376DB9A850FBEC27D5DCD /* Theme.swift in Sources */,
 				CC6F415FA531F15DAF2FE081 /* WindowPresenter.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -406,6 +434,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = FoldAwayApp/FoldAwayApp.entitlements;
 				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -487,6 +516,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = FoldAwayApp/FoldAwayApp.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				DISABLE_MANUAL_TARGET_ORDER_BUILD_WARNING = YES;

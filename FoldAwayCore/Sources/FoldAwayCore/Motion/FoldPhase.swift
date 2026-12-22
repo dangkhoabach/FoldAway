@@ -48,7 +48,11 @@ public struct FoldStateMachine: Sendable {
 
     /// The angle progress counts from — just under the resting angle.
     public var startAngle: Double {
-        max((restAngle ?? 180) - Self.startOffset, endAngle + 1)
+        Self.startAngle(restAngle: restAngle ?? 180, endAngle: endAngle)
+    }
+
+    public static func startAngle(restAngle: Double, endAngle: Double) -> Double {
+        max(restAngle - startOffset, endAngle + 1)
     }
 
     public func progress(angle: Double) -> Double {

@@ -3,6 +3,9 @@ import Foundation
 import Testing
 @testable import FoldAway
 
+/// On the main actor: macOS stops a process that asks for a key's name from
+/// another thread, and the app only asks from its views.
+@MainActor
 @Suite struct HotKeyTests {
     @Test func displayStringListsModifiersInTheMacOrder() {
         let key = HotKey(keyCode: UInt32(kVK_ANSI_E), carbonModifiers: UInt32(controlKey | optionKey | shiftKey | cmdKey))

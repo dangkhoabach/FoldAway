@@ -11,6 +11,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         AppServices.shared.monitor.start()
         AppServices.shared.hotKeys.start()
         _ = AppUpdater.shared   // starts Sparkle's scheduled check (the controller is lazy)
+        #if DEBUG
+        // `--show-settings`, `--show-panel`: open at launch, for screenshots.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+            if CommandLine.arguments.contains("--show-settings") { WindowPresenter.showSettings() }
+            if CommandLine.arguments.contains("--show-panel") { StatusBarController.shared.openPanel() }
+        }
+        #endif
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {

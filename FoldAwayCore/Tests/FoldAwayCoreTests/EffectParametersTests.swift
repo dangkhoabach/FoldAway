@@ -40,4 +40,19 @@ import Testing
         #expect(p.progress == 1)
         #expect(p.delta == 0)
     }
+
+    /// The picture in Settings is the real effect: the same parameters as the
+    /// state machine gives for a lid closing through the same angles.
+    @Test func aLidAngleGivesWhatTheRealCloseDraws() {
+        var machine = FoldStateMachine(endAngle: 25)
+        machine.update(angle: 107, velocity: 0, isMoving: false, time: 0)
+        for (step, angle) in [106.0, 104, 103, 72, 40, 25, 5].enumerated() {
+            machine.update(angle: angle, velocity: -50, isMoving: true, time: Double(step + 1) * 0.1)
+            let real = machine.phase == .active
+                ? EffectParameters(progress: machine.progress(angle: angle), delta: 107 - angle, intensity: 0.7, maxDarkness: 0.9)
+                : EffectParameters(progress: 0, delta: 0, intensity: 0.7, maxDarkness: 0.9)
+            #expect(EffectParameters(angle: angle, restAngle: 107, endAngle: 25, intensity: 0.7, maxDarkness: 0.9) == real)
+        }
+        #expect(machine.phase == .active)
+    }
 }

@@ -24,6 +24,8 @@ enum AboutWindow {
                                   styleMask: [.titled, .closable], backing: .buffered, defer: false)
             window.title = String(localized: "About FoldAway", bundle: AppLocale.bundle)
             window.contentView = hosting
+            window.titlebarAppearsTransparent = true
+            window.backgroundColor = NSColor(Theme.window)
             window.isReleasedWhenClosed = false
             window.center()
             window.makeKeyAndOrderFront(nil)
@@ -73,7 +75,7 @@ struct AboutView: View {
                 .font(.title2.bold())
                 .padding(.top, 10)
             Text(AboutWindow.summary)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.textSecondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 4)
@@ -98,5 +100,7 @@ struct AboutView: View {
         .padding(.top, 24)
         .padding(.bottom, 22)
         .frame(width: 320)
+        .foregroundStyle(Theme.text)
+        .tint(Theme.accentText)
     }
 }
