@@ -153,7 +153,9 @@ final class LidMonitor {
 
     private func receive(_ sample: LidSample) {
         tracker.add(sample)
-        lastAngle = sample.angle
+        // Every write redraws the menu bar panel, and the sensor wavers by about
+        // 0.1° while the lid is still.
+        if abs(sample.angle - (lastAngle ?? .infinity)) >= 0.3 { lastAngle = sample.angle }
         if tracker.pollInterval != pollInterval { schedulePoll(after: tracker.pollInterval) }
         guard preferences.isEnabled, !screenLocked else {
             if machine.phase != .idle || reveal != nil { goIdle() }    // switched off mid-close: don't leave the overlay up

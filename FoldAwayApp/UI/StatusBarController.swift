@@ -71,6 +71,12 @@ final class StatusBarController: NSObject, NSWindowDelegate {
         panel?.orderOut(nil)
         statusItem?.button?.highlight(false)
         lastClosedAt = Date()
+        // A hidden panel would go on redrawing with every move of the lid, also
+        // during the fold, so it is let go once it has faded out.
+        Task {
+            try? await Task.sleep(for: .seconds(1))
+            if !isPanelOpen { panel = nil }
+        }
     }
 
     /// The panel as tall as what it shows, growing and shrinking from its
