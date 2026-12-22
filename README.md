@@ -136,6 +136,10 @@ merged.
 The table of Mac models with a lid angle sensor started from
 [samhenrigold/LidAngleSensor](https://github.com/samhenrigold/LidAngleSensor) (MIT).
 
+The film on the laptop's screen in the animation at the top is Big Buck Bunny, (c) copyright
+2008, Blender Foundation / [www.bigbuckbunny.org](https://www.bigbuckbunny.org)
+([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
+
 ## License
 
 [MIT](LICENSE) for the source code. The FoldAway name, app icon and logo are not covered
