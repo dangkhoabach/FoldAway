@@ -24,14 +24,18 @@ the lid anywhere and the screen comes back after a second, ready to use at that 
 - Two renderers (below), picked automatically.
 - Global shortcuts that work even while the screen is dark: **⌃⌥⌘E** turns the effect off,
   **⌃⌥⌘R** restores the default settings. Both can be re-recorded.
-- A preview slider in Settings drives the whole pipeline by hand, so you can tune the effect
-  without closing the lid.
+- A Mac drawn from the side to try it on: drag its lid, move the slider or press **Play the
+  effect**, and a small screen folds with it, using your settings. A switch lets the same
+  slider drive the real effect, so you can tune it without closing the lid.
+- The menu bar panel shows the lid at its real angle and what closing it will do.
 - Menu bar only, no Dock icon. English and Vietnamese, light and dark appearance.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/effect-dark.webp"><img src="docs/screenshots/effect-light.webp" alt="The Effect page: a Mac drawn from the side with its lid at 72°, a small screen folding with it, and the effect's settings below"></picture>
 
 <table>
   <tr>
-    <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/settings-dark.webp"><img src="docs/screenshots/settings-light.webp" alt="Settings"></picture></td>
-    <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/menubar-dark.webp"><img src="docs/screenshots/menubar-light.webp" alt="Menu bar panel"></picture></td>
+    <td width="37%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/menubar-dark.webp"><img src="docs/screenshots/menubar-light.webp" alt="Menu bar panel: the lid at its real angle, the fold's direction and the effect's switch"></picture></td>
+    <td width="63%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/shortcuts-dark.webp"><img src="docs/screenshots/shortcuts-light.webp" alt="Shortcuts page"></picture><br><br><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/general-dark.webp"><img src="docs/screenshots/general-light.webp" alt="General page: appearance, startup, updates and troubleshooting"></picture></td>
   </tr>
 </table>
 
@@ -56,7 +60,7 @@ the lid anywhere and the screen comes back after a second, ready to use at that 
 ## Install
 
 Download the latest version from
-[apps.dangkhoabach.vn/dkb-clamshell](https://apps.dangkhoabach.vn/dkb-clamshell).
+[apps.dangkhoabach.vn/foldaway](https://apps.dangkhoabach.vn/foldaway).
 
 The app is signed with a self-signed certificate, not an Apple Developer ID, so macOS blocks
 the first launch. Open it once from **System Settings → Privacy & Security → Open Anyway**.
@@ -107,8 +111,8 @@ unsigned build, `cp Local.xcconfig.example Local.xcconfig` is enough.
 Tests:
 
 ```zsh
-cd FoldAwayCore && swift test        # 43 tests; one reads the real sensor when there is one
-xcodebuild test -project FoldAway.xcodeproj -scheme FoldAwayApp -destination 'platform=macOS'   # 7 tests
+cd FoldAwayCore && swift test        # 44 tests; one reads the real sensor when there is one
+xcodebuild test -project FoldAway.xcodeproj -scheme FoldAwayApp -destination 'platform=macOS'   # 22 tests
 ```
 
 Releases are built, signed and published by hand: see [docs/release.md](docs/release.md).
