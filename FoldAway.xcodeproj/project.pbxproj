@@ -35,6 +35,7 @@
 		C1EEF9E8973AB5649C39521D /* HotKeyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 401D6D902514914BD8731809 /* HotKeyTests.swift */; };
 		62DAD342608C108557704657 /* AboutWindowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 909E2856B326496AB1712DDB /* AboutWindowTests.swift */; };
 		C8DA69FDDB7AAD15A8923854 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0CF70CF6A9BBF75E03A13DE4 /* Assets.xcassets */; };
+		3B84F1D6A92C4E07B5D86A1F /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 7E19C2A4D05B4F6E8A31B7C4 /* AppIcon.icon */; };
 		C95B4FB5EE513CF20C6FDD84 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBAE3F8218D6B1B120DFD628 /* SettingsView.swift */; };
 		CC6F415FA531F15DAF2FE081 /* WindowPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A895D4B86326AE233145FAF /* WindowPresenter.swift */; };
 		A55376DB9A850FBEC27D5DCD /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 881453AC5C0212F4F3132131 /* Theme.swift */; };
@@ -60,6 +61,7 @@
 		00C5771BA5E0550AC6405158 /* OverlayWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayWindow.swift; sourceTree = "<group>"; };
 		0568E0169D2AB8C1AA718D29 /* AppPreferencesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPreferencesTests.swift; sourceTree = "<group>"; };
 		0CF70CF6A9BBF75E03A13DE4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7E19C2A4D05B4F6E8A31B7C4 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		0DC7A44AB99FFA7118A8518B /* FoldAwayCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = FoldAwayCore; path = FoldAwayCore; sourceTree = SOURCE_ROOT; };
 		1F81FF5537037BAD8BA87380 /* LidMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LidMonitor.swift; sourceTree = "<group>"; };
 		233A4BFBDC5F03C155433FC5 /* LiteEffectRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiteEffectRenderer.swift; sourceTree = "<group>"; };
@@ -143,6 +145,7 @@
 			isa = PBXGroup;
 			children = (
 				0CF70CF6A9BBF75E03A13DE4 /* Assets.xcassets */,
+				7E19C2A4D05B4F6E8A31B7C4 /* AppIcon.icon */,
 				2CCABE58E05552562A733D7D /* Localizable.xcstrings */,
 			);
 			path = Resources;
@@ -333,6 +336,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C8DA69FDDB7AAD15A8923854 /* Assets.xcassets in Resources */,
+				3B84F1D6A92C4E07B5D86A1F /* AppIcon.icon in Resources */,
 				6243BC492B46E9084487D2AE /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
